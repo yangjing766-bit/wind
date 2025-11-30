@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapbox GL + Three.js 动态云雾效果</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        #controls label {
+            display: block;
+            margin: 10px 0;
+        }
+
+        #controls input[type="range"] {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="controls">
+        <h3>云雾控制面板</h3>
+        <label>
+            透明度: <span id="opacity-value">0.6</span>
+            <input type="range" id="opacity" min="0" max="1" step="0.1" value="0.6">
+        </label>
+        <label>
+            粒子数量: <span id="count-value">5000</span>
+            <input type="range" id="count" min="1000" max="20000" step="1000" value="5000">
+        </label>
+        <label>
+            <input type="checkbox" id="animate" checked> 启用动画
+        </label>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+
+</html>
